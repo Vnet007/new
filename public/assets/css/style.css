@@ -1,0 +1,659 @@
+/* public/assets/css/style.css
+   Updated: alignment fixes for cart/manage/order rows and auth show-password buttons.
+   Contains auth styles and dashboard/app styles in one file.
+*/
+
+/* Root vars */
+:root{
+  --brand-color: #ff7f2a;
+  --bg: #f5f5f5;
+  --panel-bg: #fff;
+  --topbar-bg: #111;
+  --topbar-height: 50px;
+  --nav-height: 56px;
+  --gap: 16px;
+  --control-height: 40px;
+  --control-radius: 6px;
+  --muted: #666;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin:0; padding:0; font-family: Arial, sans-serif; background:var(--bg); color:#222; }
+
+/* Prevent the outer page from scrolling when dashboard is visible.
+   Auth page overrides this to allow normal page scrolling.
+*/
+html, body { overflow: hidden; }
+
+/* Topbar */
+.topbar {
+  height: var(--topbar-height);
+  background: var(--topbar-bg);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 0 16px;
+}
+.brand { font-weight:700; }
+.user { font-size:14px; opacity:.9; }
+
+/* ---------- AUTH (scoped) ----------
+   Allow auth page to scroll by overriding overflow when body has .auth-page
+*/
+body.auth-page {
+  overflow: auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  background: linear-gradient(#efefef,#fff);
+}
+.auth-container{ width:420px; max-width:calc(100% - 32px); padding:12px; }
+.auth-card{ background:var(--panel-bg); padding:20px; border-radius:6px; box-shadow:0 6px 20px rgba(0,0,0,0.08); }
+.auth-card h2{ margin:0 0 12px; font-size:20px; }
+.tabs{ display:flex; gap:8px; margin-bottom:12px; }
+.tab{ padding:8px 12px; cursor:pointer; border:1px solid #ddd; background:#fafafa; border-radius:4px; }
+.tab.active{ background:#fff; border-bottom:2px solid var(--brand-color); }
+
+.form label{ display:block; margin-top:8px; font-size:13px; color:#333; }
+
+/* Inputs: consistent height and box model */
+.form input, .form select, .pw-row input {
+  width:100%;
+  padding:8px 12px;
+  margin-top:6px;
+  box-sizing:border-box;
+  border:1px solid #ddd;
+  border-radius:4px;
+  background:#fff;
+  height: var(--control-height);
+  line-height: 1.2;
+}
+
+/* Fix: Ensure password input and Show button are the same height & vertically centered */
+
+/* Make the .pw-row a stable flex row where children stretch to same height */
+.pw-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;   /* children fill same height */
+  margin-top: 6px;
+}
+
+/* Force the input to fill the row height with no margin */
+.pw-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--control-height);   /* ensure same height */
+  margin: 0;                        /* remove margin that could offset */
+  padding: 8px 12px;
+  box-sizing: border-box;           /* consistent sizing */
+}
+
+/* Make the Show button exactly the same height and center its label */
+.pw-row .show-pw,
+.pw-row button.show-pw {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--control-height);   /* match input */
+  margin: 0;                       /* remove extra margin */
+  padding: 0 12px;                 /* horizontal padding only */
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
+  /* match font sizing so text centers perfectly */
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* In case other auth inputs have extra top margin, avoid affecting pw-row children */
+.pw-row input + .show-pw,
+.pw-row input + button {
+  margin-top: 0 !important;
+}
+
+/* Small button styling */
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px 12px;
+  background:var(--brand-color);
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  height: var(--control-height);
+}
+
+/* Make login/signup primary button slightly less tall for consistency */
+.auth-card .btn { margin-top:12px; }
+
+/* ---------- MAIN LAYOUT ---------- */
+.main-grid {
+  display:flex;
+  gap:var(--gap);
+  padding:16px;
+  box-sizing:border-box;
+  height: calc(100vh - var(--topbar-height) - var(--nav-height));
+  align-items:stretch;
+}
+
+/* central-panel */
+.central-panel {
+  flex: 1 1 auto;
+  display:flex;
+  flex-direction:column;
+  background:var(--panel-bg);
+  padding:18px;
+  border-radius:6px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.02);
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.panel-inner { display:flex; flex-direction:column; flex:1 1 auto; height:100%; min-height:0; }
+.panel-header { flex: 0 0 auto; position:sticky; top:0; z-index:5; background:var(--panel-bg); padding-bottom:12px; border-bottom:1px solid #eee; }
+.panel-body { flex: 1 1 auto; min-height:0; overflow:auto; padding-top:12px; -webkit-overflow-scrolling: touch; }
+
+/* Search / categories / items */
+.search-row { display:flex; gap:8px; margin-bottom:8px; }
+.search-row input { flex:1; }
+.search-row button { height: var(--control-height); padding:0 12px; border-radius:6px; }
+
+.categories { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.category { padding:8px 12px; background:#f3f3f3; border-radius:20px; cursor:pointer; border:1px solid #eee; }
+.category.active { background:var(--brand-color); color:#fff; border-color:var(--brand-color); }
+
+/* Items grid: 3 columns on desktop, 2 on medium, 1 on small */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 cards per row on desktop */
+  gap: 18px;
+}
+
+/* Larger item card with taller image */
+.item-card {
+  padding: 12px;
+  border: 1px solid #eee;
+  text-align: center;
+  background: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: box-shadow .12s, transform .06s;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 260px; /* increases card size so 3 fit nicely */
+}
+
+.item-card .image {
+  flex: 0 0 auto;
+}
+.item-card img {
+  width: 100%;
+  height: 160px; /* taller image */
+  object-fit: cover;
+  border-radius: 6px;
+  background:#fafafa;
+}
+
+.item-card .item-name {
+  margin-top: 12px;
+  font-size: 16px;
+  color: #222;
+  text-align: left;
+}
+
+.item-card .item-price {
+  margin-top: auto;
+  color: var(--brand-color);
+  font-weight: 700;
+  text-align: right;
+}
+
+/* responsive adjustments */
+@media (max-width: 1100px) {
+  .items-grid { grid-template-columns: repeat(2, 1fr); }
+  .item-card { min-height: 240px; }
+  .item-card img { height: 150px; }
+}
+@media (max-width: 640px) {
+  .items-grid { grid-template-columns: repeat(1, 1fr); }
+  .item-card { min-height: 220px; }
+  .item-card img { height: 140px; }
+}
+/* ---------- CART & LIST ROW ALIGNMENT FIXES ---------- */
+
+/* Generic cart/order/manage row layout rules:
+   Use flex and align-items:center; let the left column grow, center the qty controls, align price to right.
+*/
+.cart-list .cart-item,
+.manage-list .manage-row,
+.panel-body .order-row {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 0;
+  border-bottom:1px solid #eee;
+}
+
+/* Left column: product name and small price (stacked) - allow shrinking */
+.cart-list .cart-item > div:first-child,
+.manage-list .manage-row > div:first-child {
+  flex:1 1 auto;
+  min-width: 0; /* important for truncation and preventing overflow */
+}
+
+/* Make the name and small price stack vertically */
+.cart-list .cart-item > div:first-child .name,
+.manage-list .manage-row > div:first-child .name {
+  font-weight:700;
+  display:block;
+}
+.cart-list .cart-item > div:first-child .subtitle,
+.manage-list .manage-row > div:first-child .subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  display:block;
+  margin-top:3px;
+}
+
+/* Quantity controls */
+.qty-controls, .cart-item .qty-controls {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+}
+
+/* Make qty buttons square and vertically centered */
+.qty-btn {
+  width:34px;
+  height:34px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  background:#f3f3f3;
+  border:1px solid #ddd;
+  cursor:pointer;
+}
+
+/* Price column: align right */
+.cart-list .cart-item > div.price,
+.manage-list .manage-row > div.price,
+.panel-body .order-row > div.price {
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-weight:700;
+}
+
+/* ---------- MANAGE ROW SPECIFIC ---------- */
+.manage-list .manage-row {
+  align-items:center;
+}
+.manage-row img { width:60px; height:40px; object-fit:cover; border-radius:4px; flex:0 0 60px; }
+.manage-row .delete-btn,
+.manage-row button.btn {
+  /* ensure Delete sits to the far right */
+  margin-left: 12px;
+  flex: 0 0 auto;
+}
+
+/* If button sits earlier in DOM, still push it to the right */
+.manage-row > button.btn { margin-left:auto; }
+
+/* ---------- ORDER / REPORT LIST ---------- */
+/* Order rows contain a header (strong) and nested order items; keep styling consistent */
+/* .order-row { display:flex; flex-direction:column; gap:6px; padding:10px 0; border-bottom:1px solid #eee; }
+.order-row > strong { display:block; margin-bottom:6px; font-size:15px; }
+.order-item { padding-left:6px; color:#555; font-size:13px; } */
+
+/* ---------- CART AREA ---------- */
+.cart-area {
+  width:320px;
+  display:flex;
+  flex-direction:column;
+  flex: 0 0 320px;
+  background:var(--panel-bg);
+  border-radius:6px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.05);
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  padding: 0 12px 0 12px;
+}
+.cart-header { flex:0 0 auto; position:sticky; top:0; z-index:5; background:var(--panel-bg); padding:12px 0 6px 0; border-bottom:1px solid #eee; }
+.cart-body { flex:1 1 auto; overflow:auto; min-height:0; padding-top:8px; -webkit-overflow-scrolling: touch; }
+.cart-summary.sticky-bottom { flex:0 0 auto; position:sticky; bottom:0; background:var(--panel-bg); padding-top:8px; border-top:1px solid #eee; display:flex; justify-content:space-between; align-items:center; }
+
+/* ---------- UTILITIES ---------- */
+.hidden { display:none !important; }
+
+/* bottom nav - fixed; main-grid height already accounts for it */
+.bottom-nav {
+  position: fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  height: var(--nav-height);
+  background:var(--topbar-bg);
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  color:#fff;
+  z-index: 1000;
+  box-shadow:0 -2px 8px rgba(0,0,0,0.08);
+}
+.nav-btn { background:none; border:none; color:#fff; font-size:20px; cursor:pointer; padding:8px 12px; border-radius:6px; }
+.nav-btn.active { background: rgba(255,255,255,0.06); }
+
+/* responsive */
+@media (max-width:900px) {
+  .main-grid { flex-direction:column; }
+  .cart-area { width:100%; order:3; height:auto; }
+  .central-panel { order:1; }
+}
+
+/* small adjustments */
+small { color:var(--muted); }
+/* Append these modal styles / small tweaks to your existing stylesheet (or paste at end) */
+
+/* Modal overlay for edit product */
+.modal-overlay {
+  position: fixed;
+  left: 0; top: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.45);
+  z-index: 2000;
+}
+
+/* Centered modal */
+.modal {
+  background: #fff;
+  padding: 18px;
+  border-radius: 8px;
+  width: 520px;
+  max-width: calc(100% - 32px);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+}
+
+/* modal header */
+.modal h3 { margin-top: 0; }
+
+/* form controls spacing inside modal */
+#edit-product-form label { display:block; margin-top:10px; font-weight:600; }
+#edit-product-form input[type="text"],
+#edit-product-form input[type="number"],
+#edit-product-form select,
+#edit-product-form input[type="file"] {
+  width:100%;
+  padding:8px 10px;
+  border:1px solid #ddd;
+  border-radius:4px;
+  box-sizing:border-box;
+}
+
+/* small preview styling */
+#edit-preview img { border-radius:4px; display:block; }
+
+/* Hide by default */
+.hidden { display: none !important; }
+
+/* Keep modal responsive on small screens */
+@media (max-width: 560px) {
+  .modal { width: 94%; padding:12px; }
+}
+/* Inline validation styles for manage add-product form (append only) */
+.field-error {
+  display: inline-block;
+  color: #b00020;
+  font-size: 13px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.input-error {
+  border-color: #b00020 !important;
+  box-shadow: 0 0 0 3px rgba(176,0,32,0.06);
+}
+.form-error {
+  color: #b00020;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+/* --- Bill alignment: center card, actions below (append only) --- */
+#bill-panel .panel-body {
+  display: flex;
+  flex-direction: column;   /* stack bill then buttons */
+  align-items: center;      /* center the card and the action row */
+  padding: 20px;
+  gap: 12px;
+}
+
+#bill-content {
+  max-width: 380px;         /* narrow vertical receipt width */
+  width: 100%;
+  background: #fff;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 8px 26px rgba(0,0,0,0.06);
+  box-sizing: border-box;
+  margin: 0 auto;           /* ensure it is centered */
+}
+
+/* Target the actions row (the immediate div after #bill-content inside the panel-body)
+   and center the buttons horizontally. This will place Back left and Print right. */
+#bill-panel .panel-body > div:last-child {
+  display: flex;
+  gap: 8px;
+  justify-content: center;  /* center the button group under the card */
+  width: 100%;
+  margin-top: 6px;
+}
+
+/* Tighten individual button spacing and keep consistent look */
+#bill-panel .panel-body > div:last-child .btn {
+  margin: 0;
+  min-width: 96px;
+}
+
+/* Ensure table inside the receipt remains compact and fills the card width */
+#bill-content .bill-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+#bill-content .bill-table th,
+#bill-content .bill-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+/* Print behavior: show only bill content when printing */
+@media print {
+  body * { visibility: hidden; }
+  #bill-content, #bill-content * { visibility: visible; }
+  #bill-content { position: absolute; left: 0; top: 0; width: 100%; max-width: none; box-shadow: none; border-radius: 0; }
+}
+
+/* --- Orders history table styling (append to end of style.css) --- */
+.orders-table {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background: transparent;
+  box-sizing: border-box;
+}
+.orders-table thead th {
+  text-align: left;
+  padding: 12px 10px;
+  font-weight: 700;
+  color: #222;
+  border-bottom: 1px solid #eee;
+}
+.orders-table tbody td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #f3f3f3;
+  vertical-align: top;
+  color: #333;
+  font-size: 14px;
+}
+.orders-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Orders column specifics (allow wrapping, keep numeric right-aligned) */
+.orders-table td[data-label="Orders"] { white-space: normal; word-break: break-word; }
+.orders-table td[data-label="Total"] { font-weight: 700; }
+
+/* Center container in reports panel */
+#reports-panel .panel-body { padding: 16px; }
+#orders-list { width: 100%; display: flex; justify-content: center; }
+
+/* Responsive: stack table rows on small screens and show labels */
+@media (max-width: 760px) {
+  .orders-table { border: 0; max-width: 100%; }
+  .orders-table thead { display: none; }
+  .orders-table tbody tr { display: block; margin-bottom: 12px; background: #fff; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.03); padding: 10px; }
+  .orders-table tbody td {
+    display: block;
+    padding: 6px 8px;
+    border-bottom: 0;
+  }
+  .orders-table tbody td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    display: inline-block;
+    width: 120px;
+  }
+  .orders-table tbody td[data-label="Orders"]::before { width: 100px; }
+  .orders-table tbody td[data-label="Total"] { text-align: right; }
+}
+
+/* Slight visual polish for desktop: alternate row subtle background */
+@media (min-width: 761px) {
+  .orders-table tbody tr:nth-child(odd) { background: #fff; }
+}
+/* Add-staff modal / stacked form styles (append) */
+.stacked-form .form-row {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-medium {
+  width: 100%;
+  padding: 8px 12px;
+  height: var(--control-height);
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 14px;
+}
+
+/* Password row: input + show button aligned */
+.pw-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.pw-row input.input-medium {
+  flex: 1 1 auto;
+  margin: 0;
+}
+.pw-row .show-pw,
+.pw-row button.show-pw {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--control-height);
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+/* Improve modal width for form */
+#add-staff-modal .modal {
+  width: 480px;
+  max-width: calc(100% - 32px);
+}
+
+/* Ensure stacked-form labels are readable */
+.stacked-form label {
+  font-weight: 600;
+  color: #222;
+  font-size: 14px;
+}
+/* Slightly different presentation for file input to match width */
+.input-medium-file {
+  width: 100%;
+  padding: 8px 6px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  border: 1px solid #eee;
+  background: #fff;
+}
+
+/* Modal width */
+#add-product-modal .modal {
+  width: 520px;
+  max-width: calc(100% - 32px);
+}
+
+/* Label style */
+.stacked-form label {
+  font-weight: 600;
+  color: #222;
+  font-size: 14px;
+}
+/* Add-staff summary and per-field error styles */
+.form-error {
+  color: #b00020;
+  font-weight: 700;
+  margin: 10px 0;
+  display: block;
+}
+
+.field-error {
+  display: block;
+  color: #b00020;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+/* existing .input-error class used to highlight inputs */
+.input-error {
+  border-color: #b00020 !important;
+  box-shadow: none;
+}
+/* Field-level error text (per-input) */
+.field-error {
+  display: block;
+  color: #b00020;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+/* Keep input highlight vivid */
+.input-error {
+  border-color: #b00020 !important;
+  box-shadow: none;
+}
